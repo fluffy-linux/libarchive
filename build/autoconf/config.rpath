@@ -1,4 +1,4 @@
-#! /bin/sh
+#!/sw/bash/bin/sh
 #
 # NOTE: This file was brought from
 #       http://git.savannah.gnu.org/cgit/gnulib.git/plain/build-aux/config.rpath

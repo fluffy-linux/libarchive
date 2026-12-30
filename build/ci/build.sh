@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 #
 # Automated build and test of libarchive on CI systems
 #

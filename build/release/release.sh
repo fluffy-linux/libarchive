@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 set -eu
 
 ID=$(docker build -q -f build/release/Dockerfile .)

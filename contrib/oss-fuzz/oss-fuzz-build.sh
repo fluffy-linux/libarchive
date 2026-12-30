@@ -1,4 +1,4 @@
-#!/bin/bash -eu
+#!/sw/bash/bin/bash -eu
 
 # Build the project
 ./build/autogen.sh

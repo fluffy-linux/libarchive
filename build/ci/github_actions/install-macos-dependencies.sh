@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 set -eux
 
 # Uncommenting these adds a full minute to the CI time
