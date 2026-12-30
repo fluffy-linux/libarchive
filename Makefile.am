@@ -750,7 +750,7 @@ libarchive/test/list.h: $(libarchive_test_SOURCES)
 	$(MKDIR_P) libarchive/test
 	grep -h '^DEFINE_TEST(' $^ | LC_COLLATE=C sort > $@
 
-libarchive_TESTS_ENVIRONMENT= LIBARCHIVE_TEST_FILES=`cd $(top_srcdir);/bin/pwd`/libarchive/test LRZIP=NOCONFIG
+libarchive_TESTS_ENVIRONMENT= LIBARCHIVE_TEST_FILES=`cd $(top_srcdir);pwd -P`/libarchive/test LRZIP=NOCONFIG
 
 libarchive_test_EXTRA_DIST=\
 	libarchive/test/list.h \
@@ -1386,7 +1386,7 @@ tar/test/list.h: $(bsdtar_test_SOURCES)
 
 if BUILD_BSDTAR
 bsdtar_test_programs= bsdtar_test
-bsdtar_TESTS_ENVIRONMENT= BSDTAR=`cd $(top_builddir);/bin/pwd`/bsdtar$(EXEEXT) BSDTAR_TEST_FILES=`cd $(top_srcdir);/bin/pwd`/tar/test
+bsdtar_TESTS_ENVIRONMENT= BSDTAR=`cd $(top_builddir);pwd -P`/bsdtar$(EXEEXT) BSDTAR_TEST_FILES=`cd $(top_srcdir);pwd -P`/tar/test
 else
 bsdtar_test_programs=
 bsdtar_TESTS_ENVIRONMENT=
@@ -1544,7 +1544,7 @@ cpio/test/list.h: $(bsdcpio_test_SOURCES)
 
 if BUILD_BSDCPIO
 bsdcpio_test_programs= bsdcpio_test
-bsdcpio_TESTS_ENVIRONMENT= BSDCPIO=`cd $(top_builddir);/bin/pwd`/bsdcpio$(EXEEXT) BSDCPIO_TEST_FILES=`cd $(top_srcdir);/bin/pwd`/cpio/test
+bsdcpio_TESTS_ENVIRONMENT= BSDCPIO=`cd $(top_builddir);pwd -P`/bsdcpio$(EXEEXT) BSDCPIO_TEST_FILES=`cd $(top_srcdir);pwd -P`/cpio/test
 else
 bsdcpio_test_programs=
 bsdcpio_TESTS_ENVIRONMENT=
@@ -1667,7 +1667,7 @@ cat/test/list.h: $(bsdcat_test_SOURCES)
 
 if BUILD_BSDCAT
 bsdcat_test_programs= bsdcat_test
-bsdcat_TESTS_ENVIRONMENT= BSDCAT=`cd $(top_builddir);/bin/pwd`/bsdcat$(EXEEXT) BSDCAT_TEST_FILES=`cd $(top_srcdir);/bin/pwd`/cat/test
+bsdcat_TESTS_ENVIRONMENT= BSDCAT=`cd $(top_builddir);pwd -P`/bsdcat$(EXEEXT) BSDCAT_TEST_FILES=`cd $(top_srcdir);pwd -P`/cat/test
 else
 bsdcat_test_programs=
 bsdcat_TESTS_ENVIRONMENT=
@@ -1799,7 +1799,7 @@ unzip/test/list.h: $(bsdunzip_test_SOURCES)
 
 if BUILD_BSDUNZIP
 bsdunzip_test_programs= bsdunzip_test
-bsdunzip_TESTS_ENVIRONMENT= BSDUNZIP=`cd $(top_builddir);/bin/pwd`/bsdunzip$(EXEEXT) BSDUNZIP_TEST_FILES=`cd $(top_srcdir);/bin/pwd`/unzip/test
+bsdunzip_TESTS_ENVIRONMENT= BSDUNZIP=`cd $(top_builddir);pwd -P`/bsdunzip$(EXEEXT) BSDUNZIP_TEST_FILES=`cd $(top_srcdir);pwd -P`/unzip/test
 else
 bsdunzip_test_programs=
 bsdunzip_TESTS_ENVIRONMENT=

@@ -3675,7 +3675,7 @@ libarchive_test_CPPFLAGS = \
 	-DLIBARCHIVE_STATIC $(PLATFORMCPPFLAGS)
 
 libarchive_test_LDADD = $(LTLIBICONV)
-libarchive_TESTS_ENVIRONMENT = LIBARCHIVE_TEST_FILES=`cd $(top_srcdir);/bin/pwd`/libarchive/test LRZIP=NOCONFIG
+libarchive_TESTS_ENVIRONMENT = LIBARCHIVE_TEST_FILES=`cd $(top_srcdir);pwd -P`/libarchive/test LRZIP=NOCONFIG
 libarchive_test_EXTRA_DIST = \
 	libarchive/test/list.h \
 	libarchive/test/test_fuzz_consumer.h \
@@ -4248,7 +4248,7 @@ bsdtar_test_CPPFLAGS = \
 @BUILD_BSDTAR_FALSE@bsdtar_test_programs = 
 @BUILD_BSDTAR_TRUE@bsdtar_test_programs = bsdtar_test
 @BUILD_BSDTAR_FALSE@bsdtar_TESTS_ENVIRONMENT = 
-@BUILD_BSDTAR_TRUE@bsdtar_TESTS_ENVIRONMENT = BSDTAR=`cd $(top_builddir);/bin/pwd`/bsdtar$(EXEEXT) BSDTAR_TEST_FILES=`cd $(top_srcdir);/bin/pwd`/tar/test
+@BUILD_BSDTAR_TRUE@bsdtar_TESTS_ENVIRONMENT = BSDTAR=`cd $(top_builddir);pwd -P`/bsdtar$(EXEEXT) BSDTAR_TEST_FILES=`cd $(top_srcdir);pwd -P`/tar/test
 bsdtar_test_EXTRA_DIST = \
 	tar/test/list.h \
 	tar/test/test_extract.tar.Z.uu \
@@ -4361,7 +4361,7 @@ bsdcpio_test_LDADD = libarchive_fe.la
 @BUILD_BSDCPIO_FALSE@bsdcpio_test_programs = 
 @BUILD_BSDCPIO_TRUE@bsdcpio_test_programs = bsdcpio_test
 @BUILD_BSDCPIO_FALSE@bsdcpio_TESTS_ENVIRONMENT = 
-@BUILD_BSDCPIO_TRUE@bsdcpio_TESTS_ENVIRONMENT = BSDCPIO=`cd $(top_builddir);/bin/pwd`/bsdcpio$(EXEEXT) BSDCPIO_TEST_FILES=`cd $(top_srcdir);/bin/pwd`/cpio/test
+@BUILD_BSDCPIO_TRUE@bsdcpio_TESTS_ENVIRONMENT = BSDCPIO=`cd $(top_builddir);pwd -P`/bsdcpio$(EXEEXT) BSDCPIO_TEST_FILES=`cd $(top_srcdir);pwd -P`/cpio/test
 bsdcpio_test_EXTRA_DIST = \
 	cpio/test/list.h \
 	cpio/test/test_extract.cpio.Z.uu \
@@ -4442,7 +4442,7 @@ bsdcat_test_LDADD = libarchive_fe.la
 @BUILD_BSDCAT_FALSE@bsdcat_test_programs = 
 @BUILD_BSDCAT_TRUE@bsdcat_test_programs = bsdcat_test
 @BUILD_BSDCAT_FALSE@bsdcat_TESTS_ENVIRONMENT = 
-@BUILD_BSDCAT_TRUE@bsdcat_TESTS_ENVIRONMENT = BSDCAT=`cd $(top_builddir);/bin/pwd`/bsdcat$(EXEEXT) BSDCAT_TEST_FILES=`cd $(top_srcdir);/bin/pwd`/cat/test
+@BUILD_BSDCAT_TRUE@bsdcat_TESTS_ENVIRONMENT = BSDCAT=`cd $(top_builddir);pwd -P`/bsdcat$(EXEEXT) BSDCAT_TEST_FILES=`cd $(top_srcdir);pwd -P`/cat/test
 bsdcat_test_EXTRA_DIST = \
 	cat/test/list.h \
 	cat/test/test_empty.gz.uu \
@@ -4522,7 +4522,7 @@ bsdunzip_test_LDADD = libarchive_fe.la
 @BUILD_BSDUNZIP_FALSE@bsdunzip_test_programs = 
 @BUILD_BSDUNZIP_TRUE@bsdunzip_test_programs = bsdunzip_test
 @BUILD_BSDUNZIP_FALSE@bsdunzip_TESTS_ENVIRONMENT = 
-@BUILD_BSDUNZIP_TRUE@bsdunzip_TESTS_ENVIRONMENT = BSDUNZIP=`cd $(top_builddir);/bin/pwd`/bsdunzip$(EXEEXT) BSDUNZIP_TEST_FILES=`cd $(top_srcdir);/bin/pwd`/unzip/test
+@BUILD_BSDUNZIP_TRUE@bsdunzip_TESTS_ENVIRONMENT = BSDUNZIP=`cd $(top_builddir);pwd -P`/bsdunzip$(EXEEXT) BSDUNZIP_TEST_FILES=`cd $(top_srcdir);pwd -P`/unzip/test
 bsdunzip_test_EXTRA_DIST = \
 	unzip/test/list.h \
 	unzip/test/test_basic.zip.uu \
