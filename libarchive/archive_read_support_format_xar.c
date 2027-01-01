@@ -59,6 +59,7 @@
 #include "archive_integer.h"
 #include "archive_private.h"
 #include "archive_read_private.h"
+#include "archive_late_private.h"
 
 #if (!defined(HAVE_LIBXML_XMLREADER_H) && \
      !defined(HAVE_BSDXML_H) && !defined(HAVE_EXPAT_H) && \
@@ -1444,6 +1445,9 @@ checksum_init(struct archive_read *a, int a_sum_alg, int e_sum_alg)
 {
 	struct xar *xar = a->format->data;
 
+	if ((a_sum_alg != CKSUM_NONE || e_sum_alg != CKSUM_NONE) &&
+	    __archive_late_crypto(&a->archive) != ARCHIVE_OK)
+		return (ARCHIVE_FATAL);
 	if (_checksum_init(&(xar->a_sumwrk), a_sum_alg) != ARCHIVE_OK ||
 	    _checksum_init(&(xar->e_sumwrk), e_sum_alg) != ARCHIVE_OK) {
 		archive_set_error(&(a->archive), ARCHIVE_ERRNO_MISC,
@@ -1490,6 +1494,8 @@ decompression_init(struct archive_read *a, enum enctype encoding)
 	case NONE:
 		break;
 	case GZIP:
+		if (__archive_late_zlib(&a->archive) != ARCHIVE_OK)
+			return (ARCHIVE_FATAL);
 		if (xar->stream_valid)
 			r = inflateReset(&(xar->stream));
 		else
@@ -1505,6 +1511,8 @@ decompression_init(struct archive_read *a, enum enctype encoding)
 		break;
 #if defined(HAVE_BZLIB_H) && defined(BZ_CONFIG_ERROR)
 	case BZIP2:
+		if (__archive_late_bzip2(&a->archive) != ARCHIVE_OK)
+			return (ARCHIVE_FATAL);
 		if (xar->bzstream_valid) {
 			BZ2_bzDecompressEnd(&(xar->bzstream));
 			xar->bzstream_valid = 0;
@@ -1550,6 +1558,8 @@ decompression_init(struct archive_read *a, enum enctype encoding)
 #endif
 	case XZ:
 	case LZMA:
+		if (__archive_late_lzma(&a->archive) != ARCHIVE_OK)
+			return (ARCHIVE_FATAL);
 		if (xar->lzstream_valid) {
 			lzma_end(&(xar->lzstream));
 			xar->lzstream_valid = 0;
@@ -3402,6 +3412,8 @@ expat_read_toc(struct archive_read *a)
 	ud.state = ARCHIVE_OK;
 	ud.archive = a;
 
+	if (__archive_late_expat(&a->archive) != ARCHIVE_OK)
+		return (ARCHIVE_FATAL);
 	/* Initialize XML Parser library. */
 	parser = XML_ParserCreate(NULL);
 	if (parser == NULL) {

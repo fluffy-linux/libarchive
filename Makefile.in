@@ -230,11 +230,12 @@ am__libarchive_la_SOURCES_DIST = libarchive/archive_acl.c \
 	libarchive/archive_entry_stat.c \
 	libarchive/archive_entry_strmode.c \
 	libarchive/archive_entry_xattr.c libarchive/archive_hmac.c \
-	libarchive/archive_match.c libarchive/archive_options.c \
-	libarchive/archive_pack_dev.c libarchive/archive_parse_date.c \
-	libarchive/archive_pathmatch.c libarchive/archive_ppmd7.c \
-	libarchive/archive_ppmd8.c libarchive/archive_random.c \
-	libarchive/archive_rb.c libarchive/archive_read.c \
+	libarchive/archive_late.c libarchive/archive_match.c \
+	libarchive/archive_options.c libarchive/archive_pack_dev.c \
+	libarchive/archive_parse_date.c libarchive/archive_pathmatch.c \
+	libarchive/archive_ppmd7.c libarchive/archive_ppmd8.c \
+	libarchive/archive_random.c libarchive/archive_rb.c \
+	libarchive/archive_read.c \
 	libarchive/archive_read_add_passphrase.c \
 	libarchive/archive_read_append_filter.c \
 	libarchive/archive_read_data_into_fd.c \
@@ -367,8 +368,8 @@ am_libarchive_la_OBJECTS = libarchive/archive_acl.lo \
 	libarchive/archive_entry_stat.lo \
 	libarchive/archive_entry_strmode.lo \
 	libarchive/archive_entry_xattr.lo libarchive/archive_hmac.lo \
-	libarchive/archive_match.lo libarchive/archive_options.lo \
-	libarchive/archive_pack_dev.lo \
+	libarchive/archive_late.lo libarchive/archive_match.lo \
+	libarchive/archive_options.lo libarchive/archive_pack_dev.lo \
 	libarchive/archive_parse_date.lo \
 	libarchive/archive_pathmatch.lo libarchive/archive_ppmd7.lo \
 	libarchive/archive_ppmd8.lo libarchive/archive_random.lo \
@@ -513,7 +514,7 @@ am_bsdcat_test_OBJECTS = $(am__objects_8) \
 	cat/test/bsdcat_test-test_stdin.$(OBJEXT) \
 	cat/test/bsdcat_test-test_version.$(OBJEXT)
 bsdcat_test_OBJECTS = $(am_bsdcat_test_OBJECTS)
-bsdcat_test_DEPENDENCIES = libarchive_fe.la
+bsdcat_test_DEPENDENCIES = libarchive_fe.la $(am__DEPENDENCIES_1)
 am__bsdcpio_SOURCES_DIST = cpio/cmdline.c cpio/cpio.c \
 	cpio/cpio_windows.c
 @INC_WINDOWS_FILES_TRUE@am__objects_9 =  \
@@ -578,7 +579,7 @@ am_bsdcpio_test_OBJECTS = $(am__objects_10) \
 	cpio/test/bsdcpio_test-test_passthrough_dotdot.$(OBJEXT) \
 	cpio/test/bsdcpio_test-test_passthrough_reverse.$(OBJEXT)
 bsdcpio_test_OBJECTS = $(am_bsdcpio_test_OBJECTS)
-bsdcpio_test_DEPENDENCIES = libarchive_fe.la
+bsdcpio_test_DEPENDENCIES = libarchive_fe.la $(am__DEPENDENCIES_1)
 am__bsdtar_SOURCES_DIST = tar/bsdtar.c tar/cmdline.c \
 	tar/creation_set.c tar/read.c tar/subst.c tar/util.c \
 	tar/write.c tar/bsdtar_windows.c
@@ -670,7 +671,7 @@ am_bsdtar_test_OBJECTS = $(am__objects_12) \
 	tar/test/bsdtar_test-test_version.$(OBJEXT) \
 	tar/test/bsdtar_test-test_windows.$(OBJEXT)
 bsdtar_test_OBJECTS = $(am_bsdtar_test_OBJECTS)
-bsdtar_test_LDADD = $(LDADD)
+bsdtar_test_DEPENDENCIES = $(am__DEPENDENCIES_1)
 am__bsdunzip_SOURCES_DIST = unzip/bsdunzip.c unzip/cmdline.c \
 	unzip/bsdunzip_windows.c
 @INC_WINDOWS_FILES_TRUE@am__objects_13 = unzip/bsdunzip-bsdunzip_windows.$(OBJEXT)
@@ -709,7 +710,7 @@ am_bsdunzip_test_OBJECTS = $(am__objects_14) \
 	unzip/test/bsdunzip_test-test_P_encryption.$(OBJEXT) \
 	unzip/test/bsdunzip_test-test_I.$(OBJEXT)
 bsdunzip_test_OBJECTS = $(am_bsdunzip_test_OBJECTS)
-bsdunzip_test_DEPENDENCIES = libarchive_fe.la
+bsdunzip_test_DEPENDENCIES = libarchive_fe.la $(am__DEPENDENCIES_1)
 am__libarchive_test_SOURCES_DIST = libarchive/archive_acl.c \
 	libarchive/archive_check_magic.c libarchive/archive_cmdline.c \
 	libarchive/archive_cryptor.c libarchive/archive_digest.c \
@@ -720,11 +721,12 @@ am__libarchive_test_SOURCES_DIST = libarchive/archive_acl.c \
 	libarchive/archive_entry_stat.c \
 	libarchive/archive_entry_strmode.c \
 	libarchive/archive_entry_xattr.c libarchive/archive_hmac.c \
-	libarchive/archive_match.c libarchive/archive_options.c \
-	libarchive/archive_pack_dev.c libarchive/archive_parse_date.c \
-	libarchive/archive_pathmatch.c libarchive/archive_ppmd7.c \
-	libarchive/archive_ppmd8.c libarchive/archive_random.c \
-	libarchive/archive_rb.c libarchive/archive_read.c \
+	libarchive/archive_late.c libarchive/archive_match.c \
+	libarchive/archive_options.c libarchive/archive_pack_dev.c \
+	libarchive/archive_parse_date.c libarchive/archive_pathmatch.c \
+	libarchive/archive_ppmd7.c libarchive/archive_ppmd8.c \
+	libarchive/archive_random.c libarchive/archive_rb.c \
+	libarchive/archive_read.c \
 	libarchive/archive_read_add_passphrase.c \
 	libarchive/archive_read_append_filter.c \
 	libarchive/archive_read_data_into_fd.c \
@@ -1208,6 +1210,7 @@ am__objects_21 = libarchive/test-archive_acl.$(OBJEXT) \
 	libarchive/test-archive_entry_strmode.$(OBJEXT) \
 	libarchive/test-archive_entry_xattr.$(OBJEXT) \
 	libarchive/test-archive_hmac.$(OBJEXT) \
+	libarchive/test-archive_late.$(OBJEXT) \
 	libarchive/test-archive_match.$(OBJEXT) \
 	libarchive/test-archive_options.$(OBJEXT) \
 	libarchive/test-archive_pack_dev.$(OBJEXT) \
@@ -1677,7 +1680,8 @@ am_libarchive_test_OBJECTS = $(am__objects_21) $(am__objects_22) \
 	libarchive/test/test-test_xattr_platform.$(OBJEXT) \
 	libarchive/test/test-test_zip_filename_encoding.$(OBJEXT)
 libarchive_test_OBJECTS = $(am_libarchive_test_OBJECTS)
-libarchive_test_DEPENDENCIES = $(am__DEPENDENCIES_1)
+libarchive_test_DEPENDENCIES = $(am__DEPENDENCIES_1) \
+	$(am__DEPENDENCIES_1)
 AM_V_P = $(am__v_P_@AM_V@)
 am__v_P_ = $(am__v_P_@AM_DEFAULT_V@)
 am__v_P_0 = false
@@ -1786,6 +1790,7 @@ am__depfiles_remade = cat/$(DEPDIR)/bsdcat-bsdcat.Po \
 	libarchive/$(DEPDIR)/archive_entry_strmode.Plo \
 	libarchive/$(DEPDIR)/archive_entry_xattr.Plo \
 	libarchive/$(DEPDIR)/archive_hmac.Plo \
+	libarchive/$(DEPDIR)/archive_late.Plo \
 	libarchive/$(DEPDIR)/archive_match.Plo \
 	libarchive/$(DEPDIR)/archive_options.Plo \
 	libarchive/$(DEPDIR)/archive_pack_dev.Plo \
@@ -1917,6 +1922,7 @@ am__depfiles_remade = cat/$(DEPDIR)/bsdcat-bsdcat.Po \
 	libarchive/$(DEPDIR)/test-archive_entry_strmode.Po \
 	libarchive/$(DEPDIR)/test-archive_entry_xattr.Po \
 	libarchive/$(DEPDIR)/test-archive_hmac.Po \
+	libarchive/$(DEPDIR)/test-archive_late.Po \
 	libarchive/$(DEPDIR)/test-archive_match.Po \
 	libarchive/$(DEPDIR)/test-archive_options.Po \
 	libarchive/$(DEPDIR)/test-archive_pack_dev.Po \
@@ -2557,6 +2563,7 @@ am__noinst_HEADERS_DIST = libarchive/archive_acl_private.h \
 	libarchive/archive_entry_locale.h \
 	libarchive/archive_entry_private.h \
 	libarchive/archive_hmac_private.h libarchive/archive_integer.h \
+	libarchive/archive_late_private.h \
 	libarchive/archive_openssl_evp_private.h \
 	libarchive/archive_openssl_hmac_private.h \
 	libarchive/archive_options_private.h \
@@ -2918,6 +2925,7 @@ SED = @SED@
 SET_MAKE = @SET_MAKE@
 SHELL = @SHELL@
 STRIP = @STRIP@
+TEST_LIBS = @TEST_LIBS@
 VERSION = @VERSION@
 WINDRES = @WINDRES@
 abs_builddir = @abs_builddir@
@@ -3099,6 +3107,7 @@ noinst_HEADERS = libarchive/archive_acl_private.h \
 	libarchive/archive_entry_locale.h \
 	libarchive/archive_entry_private.h \
 	libarchive/archive_hmac_private.h libarchive/archive_integer.h \
+	libarchive/archive_late_private.h \
 	libarchive/archive_openssl_evp_private.h \
 	libarchive/archive_openssl_hmac_private.h \
 	libarchive/archive_options_private.h \
@@ -3140,11 +3149,12 @@ libarchive_la_SOURCES = libarchive/archive_acl.c \
 	libarchive/archive_entry_stat.c \
 	libarchive/archive_entry_strmode.c \
 	libarchive/archive_entry_xattr.c libarchive/archive_hmac.c \
-	libarchive/archive_match.c libarchive/archive_options.c \
-	libarchive/archive_pack_dev.c libarchive/archive_parse_date.c \
-	libarchive/archive_pathmatch.c libarchive/archive_ppmd7.c \
-	libarchive/archive_ppmd8.c libarchive/archive_random.c \
-	libarchive/archive_rb.c libarchive/archive_read.c \
+	libarchive/archive_late.c libarchive/archive_match.c \
+	libarchive/archive_options.c libarchive/archive_pack_dev.c \
+	libarchive/archive_parse_date.c libarchive/archive_pathmatch.c \
+	libarchive/archive_ppmd7.c libarchive/archive_ppmd8.c \
+	libarchive/archive_random.c libarchive/archive_rb.c \
+	libarchive/archive_read.c \
 	libarchive/archive_read_add_passphrase.c \
 	libarchive/archive_read_append_filter.c \
 	libarchive/archive_read_data_into_fd.c \
@@ -3674,7 +3684,7 @@ libarchive_test_CPPFLAGS = \
 	-I$(top_builddir)/libarchive/test \
 	-DLIBARCHIVE_STATIC $(PLATFORMCPPFLAGS)
 
-libarchive_test_LDADD = $(LTLIBICONV)
+libarchive_test_LDADD = $(LTLIBICONV) $(TEST_LIBS)
 libarchive_TESTS_ENVIRONMENT = LIBARCHIVE_TEST_FILES=`cd $(top_srcdir);pwd -P`/libarchive/test LRZIP=NOCONFIG
 libarchive_test_EXTRA_DIST = \
 	libarchive/test/list.h \
@@ -4238,6 +4248,7 @@ bsdtar_test_SOURCES = \
 	tar/test/test_version.c \
 	tar/test/test_windows.c
 
+bsdtar_test_LDADD = $(TEST_LIBS)
 bsdtar_test_CPPFLAGS = \
 	-I$(top_srcdir)/libarchive -I$(top_srcdir)/libarchive_fe \
 	-I$(top_srcdir)/test_utils \
@@ -4357,7 +4368,7 @@ bsdcpio_test_CPPFLAGS = \
 	-I$(top_builddir)/cpio/test \
 	$(PLATFORMCPPFLAGS)
 
-bsdcpio_test_LDADD = libarchive_fe.la
+bsdcpio_test_LDADD = libarchive_fe.la $(TEST_LIBS)
 @BUILD_BSDCPIO_FALSE@bsdcpio_test_programs = 
 @BUILD_BSDCPIO_TRUE@bsdcpio_test_programs = bsdcpio_test
 @BUILD_BSDCPIO_FALSE@bsdcpio_TESTS_ENVIRONMENT = 
@@ -4438,7 +4449,7 @@ bsdcat_test_CPPFLAGS = \
 	-I$(top_builddir)/cat/test \
 	$(PLATFORMCPPFLAGS)
 
-bsdcat_test_LDADD = libarchive_fe.la
+bsdcat_test_LDADD = libarchive_fe.la $(TEST_LIBS)
 @BUILD_BSDCAT_FALSE@bsdcat_test_programs = 
 @BUILD_BSDCAT_TRUE@bsdcat_test_programs = bsdcat_test
 @BUILD_BSDCAT_FALSE@bsdcat_TESTS_ENVIRONMENT = 
@@ -4518,7 +4529,7 @@ bsdunzip_test_CPPFLAGS = \
 	-I$(top_builddir)/unzip/test \
 	$(PLATFORMCPPFLAGS)
 
-bsdunzip_test_LDADD = libarchive_fe.la
+bsdunzip_test_LDADD = libarchive_fe.la $(TEST_LIBS)
 @BUILD_BSDUNZIP_FALSE@bsdunzip_test_programs = 
 @BUILD_BSDUNZIP_TRUE@bsdunzip_test_programs = bsdunzip_test
 @BUILD_BSDUNZIP_FALSE@bsdunzip_TESTS_ENVIRONMENT = 
@@ -4715,6 +4726,8 @@ libarchive/archive_entry_strmode.lo: libarchive/$(am__dirstamp) \
 libarchive/archive_entry_xattr.lo: libarchive/$(am__dirstamp) \
 	libarchive/$(DEPDIR)/$(am__dirstamp)
 libarchive/archive_hmac.lo: libarchive/$(am__dirstamp) \
+	libarchive/$(DEPDIR)/$(am__dirstamp)
+libarchive/archive_late.lo: libarchive/$(am__dirstamp) \
 	libarchive/$(DEPDIR)/$(am__dirstamp)
 libarchive/archive_match.lo: libarchive/$(am__dirstamp) \
 	libarchive/$(DEPDIR)/$(am__dirstamp)
@@ -5560,6 +5573,8 @@ libarchive/test-archive_entry_xattr.$(OBJEXT):  \
 	libarchive/$(am__dirstamp) \
 	libarchive/$(DEPDIR)/$(am__dirstamp)
 libarchive/test-archive_hmac.$(OBJEXT): libarchive/$(am__dirstamp) \
+	libarchive/$(DEPDIR)/$(am__dirstamp)
+libarchive/test-archive_late.$(OBJEXT): libarchive/$(am__dirstamp) \
 	libarchive/$(DEPDIR)/$(am__dirstamp)
 libarchive/test-archive_match.$(OBJEXT): libarchive/$(am__dirstamp) \
 	libarchive/$(DEPDIR)/$(am__dirstamp)
@@ -7099,6 +7114,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@libarchive/$(DEPDIR)/archive_entry_strmode.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@libarchive/$(DEPDIR)/archive_entry_xattr.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@libarchive/$(DEPDIR)/archive_hmac.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@libarchive/$(DEPDIR)/archive_late.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@libarchive/$(DEPDIR)/archive_match.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@libarchive/$(DEPDIR)/archive_options.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@libarchive/$(DEPDIR)/archive_pack_dev.Plo@am__quote@ # am--include-marker
@@ -7230,6 +7246,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@libarchive/$(DEPDIR)/test-archive_entry_strmode.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@libarchive/$(DEPDIR)/test-archive_entry_xattr.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@libarchive/$(DEPDIR)/test-archive_hmac.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@libarchive/$(DEPDIR)/test-archive_late.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@libarchive/$(DEPDIR)/test-archive_match.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@libarchive/$(DEPDIR)/test-archive_options.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@libarchive/$(DEPDIR)/test-archive_pack_dev.Po@am__quote@ # am--include-marker
@@ -10729,6 +10746,20 @@ libarchive/test-archive_hmac.obj: libarchive/archive_hmac.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='libarchive/archive_hmac.c' object='libarchive/test-archive_hmac.obj' libtool=no @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarchive_test_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o libarchive/test-archive_hmac.obj `if test -f 'libarchive/archive_hmac.c'; then $(CYGPATH_W) 'libarchive/archive_hmac.c'; else $(CYGPATH_W) '$(srcdir)/libarchive/archive_hmac.c'; fi`
+
+libarchive/test-archive_late.o: libarchive/archive_late.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarchive_test_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT libarchive/test-archive_late.o -MD -MP -MF libarchive/$(DEPDIR)/test-archive_late.Tpo -c -o libarchive/test-archive_late.o `test -f 'libarchive/archive_late.c' || echo '$(srcdir)/'`libarchive/archive_late.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) libarchive/$(DEPDIR)/test-archive_late.Tpo libarchive/$(DEPDIR)/test-archive_late.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='libarchive/archive_late.c' object='libarchive/test-archive_late.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarchive_test_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o libarchive/test-archive_late.o `test -f 'libarchive/archive_late.c' || echo '$(srcdir)/'`libarchive/archive_late.c
+
+libarchive/test-archive_late.obj: libarchive/archive_late.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarchive_test_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT libarchive/test-archive_late.obj -MD -MP -MF libarchive/$(DEPDIR)/test-archive_late.Tpo -c -o libarchive/test-archive_late.obj `if test -f 'libarchive/archive_late.c'; then $(CYGPATH_W) 'libarchive/archive_late.c'; else $(CYGPATH_W) '$(srcdir)/libarchive/archive_late.c'; fi`
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) libarchive/$(DEPDIR)/test-archive_late.Tpo libarchive/$(DEPDIR)/test-archive_late.Po
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='libarchive/archive_late.c' object='libarchive/test-archive_late.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarchive_test_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -c -o libarchive/test-archive_late.obj `if test -f 'libarchive/archive_late.c'; then $(CYGPATH_W) 'libarchive/archive_late.c'; else $(CYGPATH_W) '$(srcdir)/libarchive/archive_late.c'; fi`
 
 libarchive/test-archive_match.o: libarchive/archive_match.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libarchive_test_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS) -MT libarchive/test-archive_match.o -MD -MP -MF libarchive/$(DEPDIR)/test-archive_match.Tpo -c -o libarchive/test-archive_match.o `test -f 'libarchive/archive_match.c' || echo '$(srcdir)/'`libarchive/archive_match.c
@@ -18202,6 +18233,7 @@ distclean: distclean-am
 	-rm -f libarchive/$(DEPDIR)/archive_entry_strmode.Plo
 	-rm -f libarchive/$(DEPDIR)/archive_entry_xattr.Plo
 	-rm -f libarchive/$(DEPDIR)/archive_hmac.Plo
+	-rm -f libarchive/$(DEPDIR)/archive_late.Plo
 	-rm -f libarchive/$(DEPDIR)/archive_match.Plo
 	-rm -f libarchive/$(DEPDIR)/archive_options.Plo
 	-rm -f libarchive/$(DEPDIR)/archive_pack_dev.Plo
@@ -18333,6 +18365,7 @@ distclean: distclean-am
 	-rm -f libarchive/$(DEPDIR)/test-archive_entry_strmode.Po
 	-rm -f libarchive/$(DEPDIR)/test-archive_entry_xattr.Po
 	-rm -f libarchive/$(DEPDIR)/test-archive_hmac.Po
+	-rm -f libarchive/$(DEPDIR)/test-archive_late.Po
 	-rm -f libarchive/$(DEPDIR)/test-archive_match.Po
 	-rm -f libarchive/$(DEPDIR)/test-archive_options.Po
 	-rm -f libarchive/$(DEPDIR)/test-archive_pack_dev.Po
@@ -19066,6 +19099,7 @@ maintainer-clean: maintainer-clean-am
 	-rm -f libarchive/$(DEPDIR)/archive_entry_strmode.Plo
 	-rm -f libarchive/$(DEPDIR)/archive_entry_xattr.Plo
 	-rm -f libarchive/$(DEPDIR)/archive_hmac.Plo
+	-rm -f libarchive/$(DEPDIR)/archive_late.Plo
 	-rm -f libarchive/$(DEPDIR)/archive_match.Plo
 	-rm -f libarchive/$(DEPDIR)/archive_options.Plo
 	-rm -f libarchive/$(DEPDIR)/archive_pack_dev.Plo
@@ -19197,6 +19231,7 @@ maintainer-clean: maintainer-clean-am
 	-rm -f libarchive/$(DEPDIR)/test-archive_entry_strmode.Po
 	-rm -f libarchive/$(DEPDIR)/test-archive_entry_xattr.Po
 	-rm -f libarchive/$(DEPDIR)/test-archive_hmac.Po
+	-rm -f libarchive/$(DEPDIR)/test-archive_late.Po
 	-rm -f libarchive/$(DEPDIR)/test-archive_match.Po
 	-rm -f libarchive/$(DEPDIR)/test-archive_options.Po
 	-rm -f libarchive/$(DEPDIR)/test-archive_pack_dev.Po

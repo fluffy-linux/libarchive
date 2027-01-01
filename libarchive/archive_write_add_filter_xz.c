@@ -47,6 +47,7 @@
 #include "archive_endian.h"
 #include "archive_private.h"
 #include "archive_write_private.h"
+#include "archive_late_private.h"
 
 #if ARCHIVE_VERSION_NUMBER < 4000000
 int
@@ -318,6 +319,8 @@ archive_compressor_xz_open(struct archive_write_filter *f)
 		}
 	}
 
+	if (__archive_late_lzma(f->archive) != ARCHIVE_OK)
+		return (ARCHIVE_FATAL);
 	/* Initialize compression library. */
 	if (f->code == ARCHIVE_FILTER_LZIP) {
 		const struct option_value *val =
@@ -393,6 +396,8 @@ archive_compressor_xz_options(struct archive_write_filter *f,
 		xz->threads = (int)val;
 		if (xz->threads == 0) {
 #ifdef HAVE_LZMA_STREAM_ENCODER_MT
+			if (__archive_late_lzma(f->archive) != ARCHIVE_OK)
+				return (ARCHIVE_FAILED);
 			xz->threads = lzma_cputhreads();
 #else
 			xz->threads = 1;

@@ -48,6 +48,7 @@
 #include "archive_private.h"
 #include "archive_read_private.h"
 #include "archive_xxhash.h"
+#include "archive_late_private.h"
 
 #define LZ4_MAGICNUMBER		0x184d2204
 #define LZ4_LEGACY		0x184c2102
@@ -304,6 +305,8 @@ lz4_reader_init(struct archive_read_filter *f)
 	f->code = ARCHIVE_FILTER_LZ4;
 	f->name = "lz4";
 
+	if (__archive_late_lz4(&f->archive->archive) != ARCHIVE_OK)
+		return (ARCHIVE_FATAL);
 	lz4 = calloc(1, sizeof(*lz4));
 	if (lz4 == NULL) {
 		archive_set_error(&f->archive->archive, ENOMEM,

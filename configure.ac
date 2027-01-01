@@ -1238,6 +1238,7 @@ AC_DEFUN([CRYPTO_CHECK], [
     touch "check_crypto_md.h"
     AC_MSG_CHECKING([support for ARCHIVE_CRYPTO_$1_$2])
     AC_LINK_IFELSE([AC_LANG_SOURCE([
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_$1_COMPILE_TEST
 #define ARCHIVE_CRYPTO_$1_$2
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -1410,6 +1411,20 @@ AC_LINK_IFELSE([AC_LANG_PROGRAM([
                 AC_MSG_RESULT(yes)],
                [CFLAGS="$saved_CFLAGS"
                 AC_MSG_RESULT(no)])
+
+# archive_late.c opens these libraries when an archive needs them: nothing
+# links them, and a program that links libarchive statically needs none.
+late=
+for lib in $LIBS; do
+  case $lib in
+    -lz|-lbz2|-llz4|-lzstd|-lexpat|-lcrypto) ;;
+    -llzma|-lacl) TEST_LIBS="$TEST_LIBS $lib" ;; # the tests call them too
+    *) late="$late $lib" ;;
+  esac
+done
+LIBS=$late
+AC_SUBST([TEST_LIBS])
+LIBSREQUIRED=
 
 # Ensure test directories are present if building out-of-tree
 AC_CONFIG_COMMANDS([mkdirs],

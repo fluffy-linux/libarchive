@@ -44,6 +44,7 @@
 #include "archive_private.h"
 #include "archive_string.h"
 #include "archive_write_private.h"
+#include "archive_late_private.h"
 
 #if ARCHIVE_VERSION_NUMBER < 4000000
 int
@@ -222,6 +223,8 @@ archive_compressor_gzip_open(struct archive_write_filter *f)
 		}
 	}
 
+	if (__archive_late_zlib(f->archive) != ARCHIVE_OK)
+		return (ARCHIVE_FATAL);
 	gzip->crc = crc32(0L, NULL, 0);
 	gzip->stream.next_out = gzip->compressed;
 	gzip->stream.avail_out = (uInt)gzip->compressed_buffer_size;

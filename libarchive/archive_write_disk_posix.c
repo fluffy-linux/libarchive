@@ -146,6 +146,7 @@
 #include "archive_entry.h"
 #include "archive_private.h"
 #include "archive_write_disk_private.h"
+#include "archive_late_private.h"
 
 #ifndef O_BINARY
 #define O_BINARY 0
@@ -1235,6 +1236,8 @@ hfs_reset_compressor(struct archive_write_disk *a)
 {
 	int ret;
 
+	if (__archive_late_zlib(&a->archive) != ARCHIVE_OK)
+		return (ARCHIVE_FATAL);
 	if (a->stream_valid)
 		ret = deflateReset(&a->stream);
 	else

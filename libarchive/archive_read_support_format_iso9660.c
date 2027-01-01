@@ -51,6 +51,7 @@
 #include "archive_private.h"
 #include "archive_read_private.h"
 #include "archive_string.h"
+#include "archive_late_private.h"
 
 /*
  * An overview of ISO 9660 format:
@@ -1642,6 +1643,8 @@ zisofs_read_data(struct archive_read *a,
 		zisofs->block_off += 4;
 
 		/* Initialize compression library for new block. */
+		if (__archive_late_zlib(&a->archive) != ARCHIVE_OK)
+			return (ARCHIVE_FATAL);
 		if (zisofs->stream_valid)
 			r = inflateReset(&zisofs->stream);
 		else

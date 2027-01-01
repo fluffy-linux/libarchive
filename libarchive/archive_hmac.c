@@ -30,6 +30,7 @@
 #endif
 #include "archive.h"
 #include "archive_hmac_private.h"
+#include "archive_late_private.h"
 
 /*
  * On systems that do not support any recognized crypto libraries,
@@ -246,6 +247,8 @@ __hmac_sha1_init(archive_hmac_sha1_ctx *ctx, const uint8_t *key, size_t key_len)
 	};
 
 	mac = EVP_MAC_fetch(NULL, "HMAC", NULL);
+	if (mac == NULL)
+		return -1;
 	*ctx = EVP_MAC_CTX_new(mac);
 	EVP_MAC_free(mac);
 	if (*ctx == NULL)

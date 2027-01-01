@@ -62,6 +62,7 @@
 #include "archive_rb.h"
 #include "archive_string.h"
 #include "archive_write_private.h"
+#include "archive_late_private.h"
 
 /*
  * Differences to xar utility.
@@ -576,6 +577,8 @@ xar_options(struct archive_write *a, const char *key, const char *value)
 		xar->opt_threads = (int)val;
 		if (xar->opt_threads == 0) {
 #ifdef HAVE_LZMA_STREAM_ENCODER_MT
+			if (__archive_late_lzma(&a->archive) != ARCHIVE_OK)
+				return (ARCHIVE_FAILED);
 			xar->opt_threads = lzma_cputhreads();
 #else
 			xar->opt_threads = 1;
@@ -696,6 +699,10 @@ xar_write_header(struct archive_write *a, struct archive_entry *entry)
 			return (r2);
 		}
 	}
+
+	if (xar->opt_sumalg != CKSUM_NONE &&
+	    __archive_late_crypto(&a->archive) != ARCHIVE_OK)
+		return (ARCHIVE_FATAL);
 
 	/* Save a offset of current file in temporary file. */
 	file->data.temp_offset = xar->temp_offset;
@@ -1808,6 +1815,11 @@ make_toc(struct archive_write *a)
 	 */
 	xar->toc.temp_offset = xar->temp_offset;
 	xar->toc.size = (uint64_t)use;
+	if (xar->opt_toc_sumalg != CKSUM_NONE &&
+	    __archive_late_crypto(&a->archive) != ARCHIVE_OK) {
+		r = ARCHIVE_FATAL;
+		goto exit_toc;
+	}
 	checksum_init(&(xar->a_sumwrk), xar->opt_toc_sumalg);
 
 	r = compression_init_encoder_gzip(&(a->archive),
@@ -2768,6 +2780,8 @@ compression_init_encoder_gzip(struct archive *a,
 {
 	z_stream *strm;
 
+	if (__archive_late_zlib(a) != ARCHIVE_OK)
+		return (ARCHIVE_FATAL);
 	if (lastrm->valid)
 		compression_end(a, lastrm);
 	strm = calloc(1, sizeof(*strm));
@@ -2865,6 +2879,8 @@ compression_init_encoder_bzip2(struct archive *a,
 {
 	bz_stream *strm;
 
+	if (__archive_late_bzip2(a) != ARCHIVE_OK)
+		return (ARCHIVE_FATAL);
 	if (lastrm->valid)
 		compression_end(a, lastrm);
 	strm = calloc(1, sizeof(*strm));
@@ -2987,6 +3003,8 @@ compression_init_encoder_lzma(struct archive *a,
 	lzma_options_lzma lzma_opt;
 	int r;
 
+	if (__archive_late_lzma(a) != ARCHIVE_OK)
+		return (ARCHIVE_FATAL);
 	if (lastrm->valid)
 		compression_end(a, lastrm);
 	if (lzma_lzma_preset(&lzma_opt, level)) {
@@ -3046,6 +3064,8 @@ compression_init_encoder_xz(struct archive *a,
 
 	(void)threads; /* UNUSED (if multi-threaded LZMA library not avail) */
 
+	if (__archive_late_lzma(a) != ARCHIVE_OK)
+		return (ARCHIVE_FATAL);
 	if (lastrm->valid)
 		compression_end(a, lastrm);
 	strm = calloc(1, sizeof(*strm) + sizeof(*lzmafilters) * 2);

@@ -78,6 +78,7 @@
 #ifndef HAVE_ZLIB_H
 #include "archive_crc32.h"
 #endif
+#include "archive_late_private.h"
 
 #define ZIP_ENTRY_FLAG_ENCRYPTED	(1 << 0)
 #define ZIP_ENTRY_FLAG_LZMA_EOPM	(1 << 1)
@@ -450,6 +451,8 @@ archive_write_zip_options(struct archive_write *a, const char *key,
 		zip->threads = (short)v;
 		if (zip->threads == 0) {
 #ifdef HAVE_LZMA_STREAM_ENCODER_MT
+			if (__archive_late_lzma(&a->archive) != ARCHIVE_OK)
+				return (ARCHIVE_FAILED);
 			zip->threads = lzma_cputhreads();
 #elif defined(HAVE_SYSCONF) && defined(_SC_NPROCESSORS_ONLN)
 			zip->threads = sysconf(_SC_NPROCESSORS_ONLN);
@@ -477,6 +480,8 @@ archive_write_zip_options(struct archive_write *a, const char *key,
 				    "encryption not supported");
 			}
 		} else if (strcmp(val, "aes128") == 0) {
+			if (__archive_late_crypto(&a->archive) != ARCHIVE_OK)
+				return (ret);
 			if (is_winzip_aes_encryption_supported(
 			    ENCRYPTION_WINZIP_AES128)) {
 				zip->encryption_type = ENCRYPTION_WINZIP_AES128;
@@ -486,6 +491,8 @@ archive_write_zip_options(struct archive_write *a, const char *key,
 				    "encryption not supported");
 			}
 		} else if (strcmp(val, "aes256") == 0) {
+			if (__archive_late_crypto(&a->archive) != ARCHIVE_OK)
+				return (ret);
 			if (is_winzip_aes_encryption_supported(
 			    ENCRYPTION_WINZIP_AES256)) {
 				zip->encryption_type = ENCRYPTION_WINZIP_AES256;
@@ -1375,6 +1382,8 @@ archive_write_zip_header(struct archive_write *a, struct archive_entry *entry)
 	switch (zip->entry_compression) {
 #ifdef HAVE_ZLIB_H
 	case COMPRESSION_DEFLATE:
+		if (__archive_late_zlib(&a->archive) != ARCHIVE_OK)
+			return (ARCHIVE_FATAL);
 		zip->stream.deflate.zalloc = Z_NULL;
 		zip->stream.deflate.zfree = Z_NULL;
 		zip->stream.deflate.opaque = Z_NULL;
@@ -1390,6 +1399,8 @@ archive_write_zip_header(struct archive_write *a, struct archive_entry *entry)
 #endif
 #ifdef HAVE_BZLIB_H
 	case COMPRESSION_BZIP2:
+		if (__archive_late_bzip2(&a->archive) != ARCHIVE_OK)
+			return (ARCHIVE_FATAL);
 		memset(&zip->stream.bzip2, 0, sizeof(bz_stream));
 		zip->stream.bzip2.next_out = (char*)zip->buf;
 		zip->stream.bzip2.avail_out = (unsigned int)zip->len_buf;
@@ -1402,6 +1413,8 @@ archive_write_zip_header(struct archive_write *a, struct archive_entry *entry)
 #endif
 #if defined(HAVE_ZSTD_H) && HAVE_ZSTD_compressStream
 	case COMPRESSION_ZSTD:
+		if (__archive_late_zstd(&a->archive) != ARCHIVE_OK)
+			return (ARCHIVE_FATAL);
 		{/* Libzstd, contrary to many compression libraries, doesn't use
 		 * zlib's 0 to 9 scale and its negative scale is way bigger than
 		 * its positive one. So setting 1 as the lowest allowed compression
@@ -1426,6 +1439,8 @@ archive_write_zip_header(struct archive_write *a, struct archive_entry *entry)
 #endif
 #ifdef HAVE_LZMA_H
 	case COMPRESSION_LZMA:
+		if (__archive_late_lzma(&a->archive) != ARCHIVE_OK)
+			return (ARCHIVE_FATAL);
 		{/* Set compression level 9 as the no-holds barred one */
 		uint32_t lzma_compression_level = zip->compression_level == 9
 			? LZMA_PRESET_EXTREME | zip->compression_level
@@ -1455,6 +1470,8 @@ archive_write_zip_header(struct archive_write *a, struct archive_entry *entry)
 		zip->stream.lzma.context.avail_out = (unsigned int)zip->len_buf;
 		break;}
 	case COMPRESSION_XZ:
+		if (__archive_late_lzma(&a->archive) != ARCHIVE_OK)
+			return (ARCHIVE_FATAL);
 		{/* Set compression level 9 as the no-holds barred one */
 		uint32_t lzma_compression_level = zip->compression_level == 9
 			? LZMA_PRESET_EXTREME | zip->compression_level

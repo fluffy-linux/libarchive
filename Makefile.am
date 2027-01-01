@@ -117,6 +117,7 @@ noinst_HEADERS= \
 	libarchive/archive_entry_private.h \
 	libarchive/archive_hmac_private.h \
 	libarchive/archive_integer.h \
+	libarchive/archive_late_private.h \
 	libarchive/archive_openssl_evp_private.h \
 	libarchive/archive_openssl_hmac_private.h \
 	libarchive/archive_options_private.h \
@@ -158,6 +159,7 @@ libarchive_la_SOURCES= \
 	libarchive/archive_entry_strmode.c \
 	libarchive/archive_entry_xattr.c \
 	libarchive/archive_hmac.c \
+	libarchive/archive_late.c \
 	libarchive/archive_match.c \
 	libarchive/archive_options.c \
 	libarchive/archive_pack_dev.c \
@@ -741,7 +743,7 @@ libarchive_test_CPPFLAGS= \
 	-I$(top_builddir)/libarchive/test \
 	-DLIBARCHIVE_STATIC $(PLATFORMCPPFLAGS)
 
-libarchive_test_LDADD= $(LTLIBICONV)
+libarchive_test_LDADD= $(LTLIBICONV) $(TEST_LIBS)
 
 # The "list.h" file just lists all of the tests defined in all of the sources.
 # Building it automatically provides a sanity-check on libarchive_test_SOURCES
@@ -1373,6 +1375,7 @@ bsdtar_test_SOURCES= \
 	tar/test/test_version.c \
 	tar/test/test_windows.c
 
+bsdtar_test_LDADD= $(TEST_LIBS)
 bsdtar_test_CPPFLAGS=\
 	-I$(top_srcdir)/libarchive -I$(top_srcdir)/libarchive_fe \
 	-I$(top_srcdir)/test_utils \
@@ -1536,7 +1539,7 @@ bsdcpio_test_CPPFLAGS= \
 	-I$(top_srcdir)/cpio -I$(top_srcdir)/cpio/test \
 	-I$(top_builddir)/cpio/test \
 	$(PLATFORMCPPFLAGS)
-bsdcpio_test_LDADD=libarchive_fe.la
+bsdcpio_test_LDADD=libarchive_fe.la $(TEST_LIBS)
 
 cpio/test/list.h: $(bsdcpio_test_SOURCES)
 	$(MKDIR_P) cpio/test
@@ -1659,7 +1662,7 @@ bsdcat_test_CPPFLAGS= \
 	-I$(top_srcdir)/cat -I$(top_srcdir)/cat/test \
 	-I$(top_builddir)/cat/test \
 	$(PLATFORMCPPFLAGS)
-bsdcat_test_LDADD=libarchive_fe.la
+bsdcat_test_LDADD=libarchive_fe.la $(TEST_LIBS)
 
 cat/test/list.h: $(bsdcat_test_SOURCES)
 	$(MKDIR_P) cat/test
@@ -1791,7 +1794,7 @@ bsdunzip_test_CPPFLAGS= \
 	-I$(top_srcdir)/unzip -I$(top_srcdir)/unzip/test \
 	-I$(top_builddir)/unzip/test \
 	$(PLATFORMCPPFLAGS)
-bsdunzip_test_LDADD=libarchive_fe.la
+bsdunzip_test_LDADD=libarchive_fe.la $(TEST_LIBS)
 
 unzip/test/list.h: $(bsdunzip_test_SOURCES)
 	$(MKDIR_P) unzip/test

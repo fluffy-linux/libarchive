@@ -84,6 +84,7 @@
 #include "archive_string.h"
 #include "archive_cryptor_private.h"
 #include "archive_digest_private.h"
+#include "archive_late_private.h"
 
 static void
 archive_regex_version(struct archive_string* str)
@@ -109,8 +110,11 @@ archive_xml_version(struct archive_string* str)
 	archive_strcat(str, " bsdxml/");
 	archive_strcat(str, archive_libbsdxml_version());
 #elif HAVE_EXPAT_H && HAVE_LIBEXPAT
-	archive_strcat(str, " expat/");
-	archive_strcat(str, archive_libexpat_version());
+	const char *expat = archive_libexpat_version();
+	if (expat) {
+		archive_strcat(str, " expat/");
+		archive_strcat(str, expat);
+	}
 #else
 	(void)str; /* UNUSED */
 #endif
@@ -151,8 +155,11 @@ archive_crypto_version(struct archive_string* str)
 	archive_strcat(str, archive_nettle_version());
 #endif
 #if defined(ARCHIVE_CRYPTOR_USE_OPENSSL)
-	archive_strcat(str, " openssl/");
-	archive_strcat(str, archive_openssl_version());
+	const char *openssl = archive_openssl_version();
+	if (openssl) {
+		archive_strcat(str, " openssl/");
+		archive_strcat(str, openssl);
+	}
 #endif
 #if defined(ARCHIVE_CRYPTOR_USE_LIBMD)
 	archive_strcat(str, " libmd/");
@@ -239,7 +246,8 @@ const char *
 archive_zlib_version(void)
 {
 #if HAVE_ZLIB_H && HAVE_LIBZ
-	return zlibVersion();
+	return __archive_late_zlib(NULL) == ARCHIVE_OK ?
+	    zlibVersion() : NULL;
 #else
 	return NULL;
 #endif
@@ -249,7 +257,8 @@ const char *
 archive_liblzma_version(void)
 {
 #if HAVE_LZMA_H && HAVE_LIBLZMA
-	return lzma_version_string();
+	return __archive_late_lzma(NULL) == ARCHIVE_OK ?
+	    lzma_version_string() : NULL;
 #else
 	return NULL;
 #endif
@@ -259,7 +268,8 @@ const char *
 archive_bzlib_version(void)
 {
 #if HAVE_BZLIB_H && HAVE_LIBBZ2
-	return BZ2_bzlibVersion();
+	return __archive_late_bzip2(NULL) == ARCHIVE_OK ?
+	    BZ2_bzlibVersion() : NULL;
 #else
 	return NULL;
 #endif
@@ -270,7 +280,8 @@ archive_liblz4_version(void)
 {
 #if HAVE_LZ4_H && HAVE_LIBLZ4
 #if LZ4_VERSION_NUMBER > 10705
-	return LZ4_versionString();
+	return __archive_late_lz4(NULL) == ARCHIVE_OK ?
+	    LZ4_versionString() : NULL;
 #elif LZ4_VERSION_NUMBER > 10300
 	div_t major = div(LZ4_versionNumber(), 10000);
 	div_t minor = div(major.rem, 100);
@@ -294,7 +305,8 @@ archive_libzstd_version(void)
 {
 #if HAVE_ZSTD_H && HAVE_LIBZSTD
 #if ZSTD_VERSION_NUMBER > 10300
-	return ZSTD_versionString();
+	return __archive_late_zstd(NULL) == ARCHIVE_OK ?
+	    ZSTD_versionString() : NULL;
 #else
 	div_t major = div(ZSTD_versionNumber(), 10000);
 	div_t minor = div(major.rem, 100);
@@ -341,7 +353,8 @@ const char *
 archive_libexpat_version(void)
 {
 #if HAVE_EXPAT_H && HAVE_LIBEXPAT
-	return XML_ExpatVersion();
+	return __archive_late_expat(NULL) == ARCHIVE_OK ?
+	    XML_ExpatVersion() : NULL;
 #else
 	return NULL;
 #endif
@@ -375,6 +388,8 @@ const char *
 archive_openssl_version(void)
 {
 #if defined(ARCHIVE_CRYPTOR_USE_OPENSSL) || defined(ARCHIVE_CRYPTO_OPENSSL)
+	if (__archive_late_crypto(NULL) != ARCHIVE_OK)
+		return NULL;
 #ifdef OPENSSL_VERSION_STR
 	return OPENSSL_VERSION_STR;
 #else
@@ -449,6 +464,8 @@ const char *
 archive_libacl_version(void)
 {
 #if HAVE_LIBACL
+	if (__archive_late_acl(NULL) != ARCHIVE_OK)
+		return NULL;
 #if defined(LIBACL_PKGCONFIG_VERSION)
 	return LIBACL_PKGCONFIG_VERSION;
 #else

@@ -57,6 +57,7 @@
 #include "archive_private.h"
 #include "archive_rb.h"
 #include "archive_write_private.h"
+#include "archive_late_private.h"
 
 #if defined(_WIN32) && !defined(__CYGWIN__)
 #define getuid()			0
@@ -7431,6 +7432,8 @@ zisofs_init_zstream(struct archive_write *a)
 	iso9660->zisofs.stream.avail_in = 0;
 	iso9660->zisofs.stream.total_in = 0;
 	iso9660->zisofs.stream.total_out = 0;
+	if (__archive_late_zlib(&a->archive) != ARCHIVE_OK)
+		return (ARCHIVE_FATAL);
 	if (iso9660->zisofs.stream_valid)
 		r = deflateReset(&(iso9660->zisofs.stream));
 	else {
@@ -8002,6 +8005,8 @@ zisofs_extract(struct archive_write *a, struct zisofs_extract *zisofs,
 		zisofs->block_off += 4;
 
 		/* Initialize compression library for new block. */
+		if (__archive_late_zlib(&a->archive) != ARCHIVE_OK)
+			return (ARCHIVE_FATAL);
 		if (zisofs->stream_valid)
 			r = inflateReset(&zisofs->stream);
 		else

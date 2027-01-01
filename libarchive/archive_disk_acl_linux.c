@@ -44,11 +44,13 @@
 #ifdef HAVE_SYS_RICHACL_H
 #include <sys/richacl.h>
 #endif
+#include <sys/xattr.h>
 
 #include "archive_entry.h"
 #include "archive_private.h"
 #include "archive_read_disk_private.h"
 #include "archive_write_disk_private.h"
+#include "archive_late_private.h"
 
 typedef struct {
 	const int a_perm;	/* Libarchive permission or flag */
@@ -480,6 +482,9 @@ set_acl(struct archive *a, int fd, const char *name,
 	if (entries == 0)
 		return (ARCHIVE_OK);
 
+	if (__archive_late_acl(a) != ARCHIVE_OK)
+		return (ARCHIVE_WARN);
+
 	switch (ae_requested_type) {
 	case ARCHIVE_ENTRY_ACL_TYPE_ACCESS:
 		acl_type = ACL_TYPE_ACCESS;
@@ -678,6 +683,16 @@ archive_read_disk_entry_setup_acls(struct archive_read_disk *a,
 #endif	/* ARCHIVE_ACL_LIBRICHACL */
 
 #if ARCHIVE_ACL_LIBACL
+	/* Most files have none, and then there is no need of libacl. */
+	if ((*fd >= 0 ?
+	    fgetxattr(*fd, "system.posix_acl_access", NULL, 0) :
+	    getxattr(accpath, "system.posix_acl_access", NULL, 0)) <= 0 &&
+	    (!S_ISDIR(archive_entry_mode(entry)) ||
+	    getxattr(accpath, "system.posix_acl_default", NULL, 0) <= 0))
+		return (ARCHIVE_OK);
+	if (__archive_late_acl(&a->archive) != ARCHIVE_OK)
+		return (ARCHIVE_WARN);
+
 	/* Retrieve access ACL from file. */
 	if (*fd >= 0)
 		acl = acl_get_fd(*fd);

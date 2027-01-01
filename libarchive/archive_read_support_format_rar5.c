@@ -54,6 +54,7 @@
 #else
 #include "archive_blake2.h"
 #endif
+#include "archive_late_private.h"
 
 /*#define CHECK_CRC_ON_SOLID_SKIP*/
 /*#define DONT_FAIL_ON_CRC_ERROR*/

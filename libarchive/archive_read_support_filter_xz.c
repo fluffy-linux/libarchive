@@ -47,6 +47,7 @@
 #include "archive_endian.h"
 #include "archive_private.h"
 #include "archive_read_private.h"
+#include "archive_late_private.h"
 
 #if HAVE_LZMA_H && HAVE_LIBLZMA
 
@@ -471,6 +472,8 @@ xz_lzma_bidder_init(struct archive_read_filter *f)
 	struct xz *xz;
 	int ret;
 
+	if (__archive_late_lzma(&f->archive->archive) != ARCHIVE_OK)
+		return (ARCHIVE_FATAL);
 	xz = calloc(1, sizeof(*xz));
 	out_block = malloc(out_block_size);
 	if (xz == NULL || out_block == NULL) {

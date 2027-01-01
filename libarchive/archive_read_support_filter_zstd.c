@@ -51,6 +51,7 @@
 #include "archive_integer.h"
 #include "archive_private.h"
 #include "archive_read_private.h"
+#include "archive_late_private.h"
 
 #if HAVE_ZSTD_H && HAVE_LIBZSTD
 
@@ -234,13 +235,16 @@ static int
 zstd_bidder_init(struct archive_read_filter *f)
 {
 	struct zstd *zstd;
-	size_t out_block_size = ZSTD_DStreamOutSize();
+	size_t out_block_size;
 	void *out_block;
 	ZSTD_DStream *dstream;
 
 	f->code = ARCHIVE_FILTER_ZSTD;
 	f->name = "zstd";
 
+	if (__archive_late_zstd(&f->archive->archive) != ARCHIVE_OK)
+		return (ARCHIVE_FATAL);
+	out_block_size = ZSTD_DStreamOutSize();
 	zstd = calloc(1, sizeof(*zstd));
 	out_block = malloc(out_block_size);
 	dstream = ZSTD_createDStream();

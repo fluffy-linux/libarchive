@@ -43,6 +43,7 @@
 #include "archive.h"
 #include "archive_private.h"
 #include "archive_write_private.h"
+#include "archive_late_private.h"
 
 #if ARCHIVE_VERSION_NUMBER < 4000000
 int
@@ -207,6 +208,8 @@ archive_compressor_bzip2_open(struct archive_write_filter *f)
 	bzip2->stream.next_out = bzip2->compressed;
 	bzip2->stream.avail_out = (uint32_t)bzip2->compressed_buffer_size;
 
+	if (__archive_late_bzip2(f->archive) != ARCHIVE_OK)
+		return (ARCHIVE_FATAL);
 	/* Initialize compression library */
 	ret = BZ2_bzCompressInit(&(bzip2->stream),
 	    bzip2->compression_level, 0, 30);

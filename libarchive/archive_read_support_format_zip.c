@@ -77,6 +77,7 @@
 #ifndef HAVE_ZLIB_H
 #include "archive_crc32.h"
 #endif
+#include "archive_late_private.h"
 
 /* length of local file header, not including filename and extra */
 #define ZIP_LOCHDR_LEN		30U
@@ -1929,6 +1930,8 @@ zipx_xz_init(struct archive_read *a, struct zip *zip)
 		zip->zipx_lzma_valid = 0;
 	}
 
+	if (__archive_late_lzma(&a->archive) != ARCHIVE_OK)
+		return (ARCHIVE_FAILED);
 	memset(&zip->zipx_lzma_stream, 0, sizeof(zip->zipx_lzma_stream));
 	r = lzma_stream_decoder(&zip->zipx_lzma_stream, UINT64_MAX, 0);
 	if (r != LZMA_OK) {
@@ -1981,6 +1984,8 @@ zipx_lzma_alone_init(struct archive_read *a, struct zip *zip)
  	 * Since those formats are nearly the same, we can use a standard
 	 * "lzma alone" decoder from XZ Utils. */
 
+	if (__archive_late_lzma(&a->archive) != ARCHIVE_OK)
+		return (ARCHIVE_FAILED);
 	memset(&zip->zipx_lzma_stream, 0, sizeof(zip->zipx_lzma_stream));
 	r = lzma_alone_decoder(&zip->zipx_lzma_stream, 576 * ((uint64_t)1 << 20));
 	if (r != LZMA_OK) {
@@ -2580,6 +2585,8 @@ zipx_bzip2_init(struct archive_read *a, struct zip *zip)
 		zip->bzstream_valid = 0;
 	}
 
+	if (__archive_late_bzip2(&a->archive) != ARCHIVE_OK)
+		return (ARCHIVE_FAILED);
 	/* Allocate a new BZ2 decompression context. */
 	memset(&zip->bzstream, 0, sizeof(bz_stream));
 	r = BZ2_bzDecompressInit(&zip->bzstream, 0, 1);
@@ -2729,6 +2736,8 @@ zipx_zstd_init(struct archive_read *a, struct zip *zip)
 		zip->zstdstream_valid = 0;
 	}
 
+	if (__archive_late_zstd(&a->archive) != ARCHIVE_OK)
+		return (ARCHIVE_FAILED);
 	/* Allocate a new Zstd decompression context. */
 	zip->zstdstream = ZSTD_createDStream();
 
@@ -2865,6 +2874,8 @@ zip_deflate_init(struct archive_read *a, struct zip *zip)
 
 	/* If we haven't yet read any data, initialize the decompressor. */
 	if (!zip->decompress_init) {
+		if (__archive_late_zlib(&a->archive) != ARCHIVE_OK)
+			return (ARCHIVE_FATAL);
 		if (zip->stream_valid)
 			r = inflateReset(&zip->stream);
 		else
@@ -3283,6 +3294,8 @@ init_WinZip_AES_decryption(struct archive_read *a)
 	if (zip->cctx_valid || zip->hctx_valid)
 		return (ARCHIVE_OK);
 
+	if (__archive_late_crypto(&a->archive) != ARCHIVE_OK)
+		return (ARCHIVE_FAILED);
 	switch (zip->entry->aes_extra.strength) {
 	case 1: salt_len = 8;  key_len = 16; break;
 	case 2: salt_len = 12; key_len = 24; break;

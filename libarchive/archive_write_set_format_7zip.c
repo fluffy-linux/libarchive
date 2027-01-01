@@ -64,6 +64,7 @@
 #include "archive_time_private.h"
 #include "archive_write_private.h"
 #include "archive_write_set_format_private.h"
+#include "archive_late_private.h"
 
 /*
  * Codec ID
@@ -494,16 +495,15 @@ _7z_options(struct archive_write *a, const char *key, const char *value)
 			return (ARCHIVE_FAILED);
 		}
 
-#if HAVE_ZSTD_H && HAVE_ZSTD_compressStream && HAVE_ZSTD_minCLevel
-		int min_level = sevenzipmin(0, ZSTD_minCLevel());
-#else
-		const int min_level = 0;
-#endif
-
+		int min_level = 0;
+		int max_level = 9;
 #if HAVE_ZSTD_H && HAVE_ZSTD_compressStream
-		int max_level = ZSTD_maxCLevel();
-#else
-		const int max_level = 9;
+		if (__archive_late_zstd(NULL) == ARCHIVE_OK) {
+#if HAVE_ZSTD_minCLevel
+			min_level = sevenzipmin(0, ZSTD_minCLevel());
+#endif
+			max_level = ZSTD_maxCLevel();
+		}
 #endif
 
 		if (lvl < min_level || lvl > max_level) {
@@ -1820,6 +1820,8 @@ compression_init_encoder_deflate(struct archive *a,
 {
 	z_stream *strm;
 
+	if (__archive_late_zlib(a) != ARCHIVE_OK)
+		return (ARCHIVE_FATAL);
 	if (lastrm->valid)
 		compression_end(a, lastrm);
 	strm = calloc(1, sizeof(*strm));
@@ -1933,6 +1935,8 @@ compression_init_encoder_bzip2(struct archive *a,
 {
 	bz_stream *strm;
 
+	if (__archive_late_bzip2(a) != ARCHIVE_OK)
+		return (ARCHIVE_FATAL);
 	if (lastrm->valid)
 		compression_end(a, lastrm);
 	strm = calloc(1, sizeof(*strm));
@@ -2059,6 +2063,8 @@ compression_init_encoder_lzma(struct archive *a,
 	lzma_options_lzma lzma_opt;
 	int r;
 
+	if (__archive_late_lzma(a) != ARCHIVE_OK)
+		return (ARCHIVE_FATAL);
 	if (lastrm->valid)
 		compression_end(a, lastrm);
 	strm = calloc(1, sizeof(*strm) + sizeof(*lzmafilters) * 2);
@@ -2385,6 +2391,8 @@ compression_end_ppmd(struct archive *a, struct la_zstream *lastrm)
 static int
 compression_init_encoder_zstd(struct archive *a, struct la_zstream *lastrm, int level, int threads)
 {
+	if (__archive_late_zstd(a) != ARCHIVE_OK)
+		return (ARCHIVE_FATAL);
 	if (lastrm->valid)
 		compression_end(a, lastrm);
 

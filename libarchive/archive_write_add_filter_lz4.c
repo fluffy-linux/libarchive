@@ -47,6 +47,7 @@
 #include "archive_private.h"
 #include "archive_write_private.h"
 #include "archive_xxhash.h"
+#include "archive_late_private.h"
 
 #define LZ4_MAGICNUMBER	0x184d2204
 
@@ -246,6 +247,8 @@ archive_filter_lz4_open(struct archive_write_filter *f)
 			   4 * 1024 * 1024 };
 	size_t pre_block_size;
 
+	if (__archive_late_lz4(f->archive) != ARCHIVE_OK)
+		return (ARCHIVE_FATAL);
 	if (lz4->block_maximum_size < 4)
 		lz4->block_size = bkmap[0];
 	else

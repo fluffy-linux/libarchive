@@ -48,6 +48,7 @@
 #include "archive.h"
 #include "archive_private.h"
 #include "archive_read_private.h"
+#include "archive_late_private.h"
 
 #if defined(HAVE_BZLIB_H) && defined(BZ_CONFIG_ERROR)
 struct bzip2 {
@@ -241,6 +242,8 @@ bzip2_filter_read(struct archive_read_filter *f, const void **p)
 				    - bzip2->out_block;
 				return (decompressed);
 			}
+			if (__archive_late_bzip2(&f->archive->archive) != ARCHIVE_OK)
+				return (ARCHIVE_FATAL);
 			/* Initialize compression library. */
 			ret = BZ2_bzDecompressInit(&(bzip2->stream),
 					   0 /* library verbosity */,

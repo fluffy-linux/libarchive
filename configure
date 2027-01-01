@@ -657,6 +657,7 @@ enable_year2038=no
 ac_subst_vars='am__EXEEXT_FALSE
 am__EXEEXT_TRUE
 LTLIBOBJS
+TEST_LIBS
 LIBSREQUIRED
 INC_FREEBSD_ACL_FALSE
 INC_FREEBSD_ACL_TRUE
@@ -23325,6 +23326,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_MD5_LIBSYSTEM... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_MD5_COMPILE_TEST
 #define ARCHIVE_CRYPTO_MD5_LIBSYSTEM
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -23373,6 +23375,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA1_LIBSYSTEM... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA1_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA1_LIBSYSTEM
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -23421,6 +23424,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA256_LIBSYSTEM... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA256_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA256_LIBSYSTEM
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -23469,6 +23473,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA384_LIBSYSTEM... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA384_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA384_LIBSYSTEM
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -23517,6 +23522,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA512_LIBSYSTEM... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA512_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA512_LIBSYSTEM
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -23567,6 +23573,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_MD5_LIBC... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_MD5_COMPILE_TEST
 #define ARCHIVE_CRYPTO_MD5_LIBC
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -23615,6 +23622,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_RMD160_LIBC... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_RMD160_COMPILE_TEST
 #define ARCHIVE_CRYPTO_RMD160_LIBC
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -23663,6 +23671,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA1_LIBC... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA1_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA1_LIBC
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -23711,6 +23720,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA256_LIBC... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA256_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA256_LIBC
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -23759,6 +23769,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA256_LIBC2... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA256_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA256_LIBC2
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -23807,6 +23818,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA256_LIBC3... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA256_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA256_LIBC3
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -23855,6 +23867,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA384_LIBC... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA384_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA384_LIBC
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -23903,6 +23916,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA384_LIBC2... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA384_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA384_LIBC2
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -23951,6 +23965,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA384_LIBC3... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA384_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA384_LIBC3
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -23999,6 +24014,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA512_LIBC... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA512_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA512_LIBC
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -24047,6 +24063,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA512_LIBC2... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA512_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA512_LIBC2
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -24095,6 +24112,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA512_LIBC3... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA512_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA512_LIBC3
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -24244,6 +24262,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_MD5_MBEDTLS... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_MD5_COMPILE_TEST
 #define ARCHIVE_CRYPTO_MD5_MBEDTLS
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -24292,6 +24311,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_RMD160_MBEDTLS... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_RMD160_COMPILE_TEST
 #define ARCHIVE_CRYPTO_RMD160_MBEDTLS
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -24340,6 +24360,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA1_MBEDTLS... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA1_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA1_MBEDTLS
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -24388,6 +24409,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA256_MBEDTLS... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA256_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA256_MBEDTLS
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -24436,6 +24458,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA384_MBEDTLS... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA384_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA384_MBEDTLS
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -24484,6 +24507,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA512_MBEDTLS... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA512_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA512_MBEDTLS
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -24635,6 +24659,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_MD5_NETTLE... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_MD5_COMPILE_TEST
 #define ARCHIVE_CRYPTO_MD5_NETTLE
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -24683,6 +24708,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_RMD160_NETTLE... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_RMD160_COMPILE_TEST
 #define ARCHIVE_CRYPTO_RMD160_NETTLE
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -24731,6 +24757,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA1_NETTLE... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA1_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA1_NETTLE
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -24779,6 +24806,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA256_NETTLE... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA256_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA256_NETTLE
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -24827,6 +24855,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA384_NETTLE... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA384_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA384_NETTLE
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -24875,6 +24904,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA512_NETTLE... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA512_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA512_NETTLE
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -24995,6 +25025,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_MD5_OPENSSL... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_MD5_COMPILE_TEST
 #define ARCHIVE_CRYPTO_MD5_OPENSSL
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -25043,6 +25074,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_RMD160_OPENSSL... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_RMD160_COMPILE_TEST
 #define ARCHIVE_CRYPTO_RMD160_OPENSSL
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -25091,6 +25123,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA1_OPENSSL... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA1_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA1_OPENSSL
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -25139,6 +25172,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA256_OPENSSL... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA256_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA256_OPENSSL
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -25187,6 +25221,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA384_OPENSSL... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA384_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA384_OPENSSL
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -25235,6 +25270,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA512_OPENSSL... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA512_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA512_OPENSSL
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -25348,6 +25384,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_MD5_LIBMD... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_MD5_COMPILE_TEST
 #define ARCHIVE_CRYPTO_MD5_LIBMD
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -25396,6 +25433,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_RMD160_LIBMD... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_RMD160_COMPILE_TEST
 #define ARCHIVE_CRYPTO_RMD160_LIBMD
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -25444,6 +25482,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA1_LIBMD... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA1_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA1_LIBMD
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -25492,6 +25531,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA256_LIBMD... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA256_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA256_LIBMD
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -25540,6 +25580,7 @@ printf %s "checking support for ARCHIVE_CRYPTO_SHA512_LIBMD... " >&6; }
     cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 
+#define ARCHIVE_COMPILE_TEST
 #define ARCHIVE_SHA512_COMPILE_TEST
 #define ARCHIVE_CRYPTO_SHA512_LIBMD
 #define PLATFORM_CONFIG_H "check_crypto_md.h"
@@ -25817,6 +25858,20 @@ esac
 fi
 rm -f core conftest.err conftest.$ac_objext conftest.beam \
     conftest$ac_exeext conftest.$ac_ext
+
+# archive_late.c opens these libraries when an archive needs them: nothing
+# links them, and a program that links libarchive statically needs none.
+late=
+for lib in $LIBS; do
+  case $lib in
+    -lz|-lbz2|-llz4|-lzstd|-lexpat|-lcrypto) ;;
+    -llzma|-lacl) TEST_LIBS="$TEST_LIBS $lib" ;; # the tests call them too
+    *) late="$late $lib" ;;
+  esac
+done
+LIBS=$late
+
+LIBSREQUIRED=
 
 # Ensure test directories are present if building out-of-tree
 ac_config_commands="$ac_config_commands mkdirs"

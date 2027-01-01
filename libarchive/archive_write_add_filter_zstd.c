@@ -52,6 +52,7 @@
 #include "archive_private.h"
 #include "archive_string.h"
 #include "archive_write_private.h"
+#include "archive_late_private.h"
 
 /* Don't compile this if we don't have zstd.h */
 
@@ -135,10 +136,6 @@ archive_write_add_filter_zstd(struct archive *a)
 	zstd->max_frame_out = SIZE_MAX;
 	zstd->cur_frame_in = 0;
 	zstd->cur_frame_out = 0;
-	zstd->cstream = ZSTD_createCStream();
-	if (zstd->cstream == NULL)
-		goto memerr;
-
 	r = ARCHIVE_OK;
 #else
 	zstd->pdata = __archive_write_program_allocate("zstd");
@@ -250,6 +247,8 @@ archive_compressor_zstd_options(struct archive_write_filter *f, const char *key,
 		int minimum = CLEVEL_MIN;
 		int maximum = CLEVEL_MAX;
 #if HAVE_ZSTD_H && HAVE_ZSTD_compressStream
+		if (__archive_late_zstd(f->archive) != ARCHIVE_OK)
+			return (ARCHIVE_FAILED);
 		maximum = ZSTD_maxCLevel();
 #if ZSTD_VERSION_NUMBER >= MINVER_MINCLEVEL
 		if (ZSTD_versionNumber() >= MINVER_MINCLEVEL) {
@@ -341,6 +340,8 @@ archive_compressor_zstd_options(struct archive_write_filter *f, const char *key,
 			return (ARCHIVE_FAILED);
 		}
 #if HAVE_ZSTD_H && HAVE_ZSTD_compressStream && ZSTD_VERSION_NUMBER >= MINVER_LONG
+		if (__archive_late_zstd(f->archive) != ARCHIVE_OK)
+			return (ARCHIVE_FAILED);
 		ZSTD_bounds bounds = ZSTD_cParam_getBounds(ZSTD_c_windowLog);
 		if (ZSTD_isError(bounds.error)) {
 			int max_distance = ((int)(sizeof(size_t) == 4 ? 30 : 31));
@@ -379,6 +380,15 @@ static int
 archive_compressor_zstd_open(struct archive_write_filter *f)
 {
 	struct zstd *zstd = f->data;
+
+	if (__archive_late_zstd(f->archive) != ARCHIVE_OK)
+		return (ARCHIVE_FATAL);
+	if (zstd->cstream == NULL)
+		zstd->cstream = ZSTD_createCStream();
+	if (zstd->cstream == NULL) {
+		archive_set_error(f->archive, ENOMEM, "Out of memory");
+		return (ARCHIVE_FATAL);
+	}
 
 	if (zstd->out.dst == NULL) {
 		size_t bs = ZSTD_CStreamOutSize(), bpb;

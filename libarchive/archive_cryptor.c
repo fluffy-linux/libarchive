@@ -30,6 +30,7 @@
 #endif
 #include "archive.h"
 #include "archive_cryptor_private.h"
+#include "archive_late_private.h"
 
 /*
  * On systems that do not support any recognized crypto libraries,
@@ -132,6 +133,8 @@ pbkdf2_sha1(const char *pw, size_t pw_len, const uint8_t *salt,
     size_t salt_len, unsigned rounds, uint8_t *derived_key,
     size_t derived_key_len) {
 
+	if (__archive_late_crypto(NULL) != ARCHIVE_OK)
+		return CRYPTOR_STUB_FUNCTION;
 	PKCS5_PBKDF2_HMAC_SHA1(pw, pw_len, salt, salt_len, rounds,
 	    derived_key_len, derived_key);
 	return 0;

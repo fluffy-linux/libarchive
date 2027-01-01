@@ -49,6 +49,7 @@
 #include "archive_endian.h"
 #include "archive_private.h"
 #include "archive_read_private.h"
+#include "archive_late_private.h"
 
 #ifdef HAVE_ZLIB_H
 struct gzip {
@@ -343,6 +344,8 @@ consume_header(struct archive_read_filter *f)
 		return (ARCHIVE_EOF);
 	__archive_read_filter_consume(f->upstream, len);
 
+	if (__archive_late_zlib(&f->archive->archive) != ARCHIVE_OK)
+		return (ARCHIVE_FATAL);
 	/* Initialize CRC accumulator. */
 	gzip->crc = crc32(0L, NULL, 0);
 

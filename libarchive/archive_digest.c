@@ -29,6 +29,9 @@
 
 #include "archive.h"
 #include "archive_digest_private.h"
+#ifndef ARCHIVE_COMPILE_TEST /* configure's, which links libcrypto */
+#include "archive_late_private.h"
+#endif
 
 /* In particular, force the configure probe to break if it tries
  * to test a combination of OpenSSL and libmd. */

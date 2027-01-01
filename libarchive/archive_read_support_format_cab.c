@@ -47,6 +47,7 @@
 #include "archive_private.h"
 #include "archive_read_private.h"
 #include "archive_endian.h"
+#include "archive_late_private.h"
 
 
 /*
@@ -1555,6 +1556,10 @@ cab_read_ahead_cfdata_deflate(struct archive_read *a, ssize_t *avail)
 		cab->stream.next_out = NULL;
 		cab->stream.avail_out = 0;
 		cab->stream.total_out = 0;
+		if (__archive_late_zlib(&a->archive) != ARCHIVE_OK) {
+			*avail = ARCHIVE_FATAL;
+			return (NULL);
+		}
 		if (cab->stream_valid)
 			r = inflateReset(&cab->stream);
 		else

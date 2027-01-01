@@ -41,6 +41,7 @@
 #include "archive_rb.h"
 #include "archive_string.h"
 #include "archive_write_private.h"
+#include "archive_late_private.h"
 
 #define INDENTNAMELEN	15
 #define MAXLINELEN	80
@@ -944,6 +945,10 @@ archive_write_mtree_header(struct archive_write *a,
 	 * compute the sum of its content.
 	 * Initialize a bunch of checksum context. */
 	if (mtree_entry->reg_info) {
+		if ((mtree->keys & (F_MD5 | F_RMD160 | F_SHA1 | F_SHA256 |
+		    F_SHA384 | F_SHA512)) != 0 &&
+		    __archive_late_crypto(&a->archive) != ARCHIVE_OK)
+			return (ARCHIVE_FATAL);
 		sum_init(mtree);
 		/* honor archive_entry_set_digest() calls. These values will be
 		 * overwritten if archive_write_mtree_data() is called */

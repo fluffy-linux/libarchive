@@ -63,6 +63,7 @@
 #ifndef HAVE_ZLIB_H
 #include "archive_crc32.h"
 #endif
+#include "archive_late_private.h"
 
 #define _7ZIP_SIGNATURE	"7z\xBC\xAF\x27\x1C"
 #define SFX_MIN_ADDR	0x27000
@@ -1379,6 +1380,8 @@ init_decompression(struct archive_read *a, struct _7zip *zip,
 		lzma_filter filters[LZMA_FILTERS_MAX], *ff;
 		int fi = 0;
 
+		if (__archive_late_lzma(&a->archive) != ARCHIVE_OK)
+			return (ARCHIVE_FAILED);
 		if (zip->lzstream_valid) {
 			lzma_end(&(zip->lzstream));
 			zip->lzstream_valid = 0;
@@ -1511,6 +1514,8 @@ init_decompression(struct archive_read *a, struct _7zip *zip,
 #endif
 	case _7Z_BZ2:
 #if defined(HAVE_BZLIB_H) && defined(BZ_CONFIG_ERROR)
+		if (__archive_late_bzip2(&a->archive) != ARCHIVE_OK)
+			return (ARCHIVE_FAILED);
 		if (zip->bzstream_valid) {
 			BZ2_bzDecompressEnd(&(zip->bzstream));
 			zip->bzstream_valid = 0;
@@ -1553,6 +1558,8 @@ init_decompression(struct archive_read *a, struct _7zip *zip,
 	case _7Z_ZSTD:
 	{
 #if HAVE_ZSTD_H && HAVE_LIBZSTD
+		if (__archive_late_zstd(&a->archive) != ARCHIVE_OK)
+			return (ARCHIVE_FAILED);
 		if (zip->zstdstream_valid) {
 			ZSTD_freeDStream(zip->zstd_dstream);
 			zip->zstdstream_valid = 0;
@@ -1568,6 +1575,8 @@ init_decompression(struct archive_read *a, struct _7zip *zip,
 	}
 	case _7Z_DEFLATE:
 #ifdef HAVE_ZLIB_H
+		if (__archive_late_zlib(&a->archive) != ARCHIVE_OK)
+			return (ARCHIVE_FAILED);
 		if (zip->stream_valid)
 			r = inflateReset(&(zip->stream));
 		else
