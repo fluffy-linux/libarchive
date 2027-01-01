@@ -683,6 +683,11 @@ archive_read_disk_entry_setup_acls(struct archive_read_disk *a,
 #endif	/* ARCHIVE_ACL_LIBRICHACL */
 
 #if ARCHIVE_ACL_LIBACL
+	/* We can't get the ACL of a symlink, so we assume it can't have one. */
+	if (*fd < 0 && !a->follow_symlinks &&
+	    archive_entry_filetype(entry) == AE_IFLNK)
+		return (ARCHIVE_OK);
+
 	/* Most files have none, and then there is no need of libacl. */
 	if ((*fd >= 0 ?
 	    fgetxattr(*fd, "system.posix_acl_access", NULL, 0) :
@@ -696,11 +701,6 @@ archive_read_disk_entry_setup_acls(struct archive_read_disk *a,
 	/* Retrieve access ACL from file. */
 	if (*fd >= 0)
 		acl = acl_get_fd(*fd);
-	else if ((!a->follow_symlinks)
-	    && (archive_entry_filetype(entry) == AE_IFLNK))
-		/* We can't get the ACL of a symlink, so we assume it can't
-		   have one. */
-		acl = NULL;
 	else
 		acl = acl_get_file(accpath, ACL_TYPE_ACCESS);
 
