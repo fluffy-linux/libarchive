@@ -412,3 +412,44 @@ DEFINE_TEST(test_acl_pax_nfs4)
 	assertEqualIntA(a, ARCHIVE_OK, archive_read_close(a));
 	assertEqualInt(ARCHIVE_OK, archive_read_free(a));
 }
+
+/* A directory with a default ACL alone keeps the mode of its header. */
+DEFINE_TEST(test_acl_pax_default)
+{
+	static struct archive_test_acl_t acls[] = {
+		{ ARCHIVE_ENTRY_ACL_TYPE_DEFAULT, ARCHIVE_ENTRY_ACL_EXECUTE | ARCHIVE_ENTRY_ACL_READ,
+		  ARCHIVE_ENTRY_ACL_USER_OBJ, -1, "" },
+		{ ARCHIVE_ENTRY_ACL_TYPE_DEFAULT, ARCHIVE_ENTRY_ACL_READ,
+		  ARCHIVE_ENTRY_ACL_USER, 77, "user77" },
+		{ ARCHIVE_ENTRY_ACL_TYPE_DEFAULT, ARCHIVE_ENTRY_ACL_READ,
+		  ARCHIVE_ENTRY_ACL_GROUP_OBJ, -1, "" },
+		{ ARCHIVE_ENTRY_ACL_TYPE_DEFAULT, ARCHIVE_ENTRY_ACL_READ,
+		  ARCHIVE_ENTRY_ACL_MASK, -1, "" },
+		{ ARCHIVE_ENTRY_ACL_TYPE_DEFAULT, 0,
+		  ARCHIVE_ENTRY_ACL_OTHER, -1, "" },
+	};
+	struct archive *a;
+	struct archive_entry *ae;
+	size_t used;
+
+	assert(NULL != (a = archive_write_new()));
+	assertA(0 == archive_write_set_format_pax(a));
+	assertA(0 == archive_write_open_memory(a, buff, sizeof(buff), &used));
+	assert((ae = archive_entry_new()) != NULL);
+	archive_entry_set_pathname(ae, "dir");
+	archive_entry_set_mode(ae, S_IFDIR | 0751);
+	assertEntrySetAcls(ae, acls, sizeof(acls)/sizeof(acls[0]));
+	assertA(0 == archive_write_header(a, ae));
+	archive_entry_free(ae);
+	assertEqualIntA(a, ARCHIVE_OK, archive_write_close(a));
+	assertEqualInt(ARCHIVE_OK, archive_write_free(a));
+
+	assert(NULL != (a = archive_read_new()));
+	assertA(0 == archive_read_support_format_all(a));
+	assertA(0 == archive_read_open_memory(a, buff, used));
+	assertA(0 == archive_read_next_header(a, &ae));
+	assertEqualInt(5, archive_entry_acl_reset(ae,
+	    ARCHIVE_ENTRY_ACL_TYPE_DEFAULT));
+	assertEqualInt(0751, archive_entry_mode(ae) & 0777);
+	assertEqualInt(ARCHIVE_OK, archive_read_free(a));
+}

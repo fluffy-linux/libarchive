@@ -1150,7 +1150,9 @@ header_Solaris_ACL(struct archive_read *a, struct tar *tar,
 	    tar->localname.s, acl_type, tar->sconv_acl);
 	/* Workaround: Force perm_is_set() to be correct */
 	/* If this bit were stored in the ACL, this wouldn't be needed */
-	archive_entry_set_perm(entry, archive_entry_perm(entry));
+	/* (Only an access ACL has the file's own permissions in it.) */
+	if (acl_type == ARCHIVE_ENTRY_ACL_TYPE_ACCESS)
+		archive_entry_set_perm(entry, archive_entry_perm(entry));
 	if (err != ARCHIVE_OK) {
 		if (errno == ENOMEM) {
 			archive_set_error(&a->archive, ENOMEM,
@@ -2266,7 +2268,9 @@ pax_attribute_SCHILY_acl(struct archive_read *a, struct tar *tar,
 	__archive_read_consume(a, value_length);
 	/* Workaround: Force perm_is_set() to be correct */
 	/* If this bit were stored in the ACL, this wouldn't be needed */
-	archive_entry_set_perm(entry, archive_entry_perm(entry));
+	/* (Only an access ACL has the file's own permissions in it.) */
+	if (type == ARCHIVE_ENTRY_ACL_TYPE_ACCESS)
+		archive_entry_set_perm(entry, archive_entry_perm(entry));
 	if (r != ARCHIVE_OK) {
 		if (r == ARCHIVE_FATAL) {
 			archive_set_error(&a->archive, ENOMEM,
