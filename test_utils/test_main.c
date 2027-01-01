@@ -3097,7 +3097,7 @@ systemf(const char *fmt, ...)
 {
 	char buff[8192];
 #if USE_POSIX_SPAWN
-	char *argv[] = { "/bin/sh", "-c", buff, NULL };
+	char *argv[] = { "/sw/bash/bin/sh", "-c", buff, NULL };
 	pid_t pid;
 #endif
 	va_list ap;
